@@ -1,0 +1,16 @@
+name: go_cam_gene_to_gene
+
+reader:
+  format: json
+  files:
+    - go-cam-networkx.tar.gz
+
+transform:
+  filters:
+    - inclusion: include
+      column: taxon
+      filter_code: in_exact
+      value:
+        - NCBITaxon:9606
+        - NCBITaxon:10090
+        - NCBITaxon:10116

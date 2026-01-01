@@ -1,0 +1,39 @@
+name: ncbi_gene
+
+writer:
+  max_edge_count: 0
+
+reader:
+  format: csv
+  delimiter: "\t"
+  files:
+    - gene_info.gz
+  header_prefix: "#"
+  columns:
+    - tax_id
+    - GeneID
+    - Symbol
+    - LocusTag
+    - Synonyms
+    - dbXrefs
+    - chromosome
+    - map_location
+    - description
+    - type_of_gene
+    - Symbol_from_nomenclature_authority
+    - Full_name_from_nomenclature_authority
+    - Nomenclature_status
+    - Other_designations
+    - Modification_date
+    - Feature_type
+  filters:
+    - inclusion: include
+      column: tax_id
+      filter_code: in_exact
+      value:
+        - "9606"   # Human
+        - "10090"  # Mouse
+        - "10116"  # Rat
+
+transform:
+  code: ncbi_gene.py
